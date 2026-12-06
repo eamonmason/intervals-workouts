@@ -1,11 +1,17 @@
 version: 2
-updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+
+# One weekly PR per repo covering every ecosystem and directory below.
+# Generated from eamonmason/.github (dependabot-multi/convert.py) - edit
+# `ignore` rules here, they are preserved on re-sync.
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
       interval: "weekly"
       day: "monday"
-    groups:
-      github-actions:
-        patterns: ["*"]
-    open-pull-requests-limit: 10
+    labels: ["dependencies"]
+
+updates:
+  - package-ecosystem: "github-actions"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+    directory: "/"
